@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Seat - {{ bus.bus_name }}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #fff;
+            text-shadow: 1px 1px 5px #000;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            height: 50px;
+            width: 70px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #218838;
+        }
+
+        button[disabled] {
+            background-color: #555;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        p {
+            color: #f88;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Select a Seat for {{ bus.bus_name }}</h2>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="seat-grid">
+            {% for row in "ABCDE" %}
+                {% for col in "1234" %}
+                    {% with seat=row|add:col %}
+                        {% if seat in booked_seats %}
+                            <button disabled>{{ seat }}</button>
+                        {% else %}
+                            <button type="submit" name="seat" value="{{ seat }}">{{ seat }}</button>
+                        {% endif %}
+                    {% endwith %}
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </form>
+</body>
+</html>

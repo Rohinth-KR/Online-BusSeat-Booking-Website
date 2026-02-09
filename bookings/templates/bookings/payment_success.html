@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+</head>
+<body>
+    <h2>Payment Successful!</h2>
+    <p>Your booking for seat <strong>{{ booking.seat_number }}</strong> on bus <strong>{{ booking.bus.bus_name }}</strong> is now confirmed.</p>
+    <a href="{% url 'booking_history' %}">Back to Booking History</a>
+</body>
+</html>

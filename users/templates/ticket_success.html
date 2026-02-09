@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Confirmed</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #fceabb, #f8b500);
+            color: #333;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: start;
+            min-height: 100vh;
+            padding-top: 70px;
+            margin: 0;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            z-index: 10;
+        }
+
+        nav a {
+            color: #fffdd0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #ffea00;
+            transform: scale(1.1);
+        }
+
+        .confirmation-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 35px 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+            color: #222;
+            max-width: 500px;
+        }
+
+        .confirmation-box h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: #d35400;
+        }
+
+        .confirmation-box p {
+            font-size: 18px;
+            margin: 12px 0;
+            color: #333;
+        }
+
+        .confirmation-box a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: linear-gradient(to right, #f39c12, #f1c40f);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .confirmation-box a:hover {
+            background: linear-gradient(to right, #e67e22, #f39c12);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'search_buses' %}">Book Tickets</a>
+        <a href="{% url 'booking_history' %}">Booking History</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <!-- Confirmation Section -->
+    <div class="confirmation-box">
+        <h2>🎉 Booking Confirmed!</h2>
+        <p><strong>Bus:</strong> {{ bus.bus_name }}</p>
+        <p><strong>Seat Number:</strong> {{ seat }}</p>
+        <a href="{% url 'search_buses' %}">Book Another</a>
+    </div>
+
+</body>
+</html>
